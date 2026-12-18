@@ -1,5 +1,5 @@
 
-name: Build MAENU Android
+name: MAENU Android
 
 on:
   workflow_dispatch:
@@ -7,48 +7,43 @@ on:
     branches:
       - main
 
-permissions:
-  contents: read
-
 jobs:
   build:
-    name: Compile Android APK
+    name: Compilar APK para Android
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Obter código
         uses: actions/checkout@v4
 
-      - name: Set up Java 17
+      - name: Configurar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-
-      - name: Set up Android SDK
+      - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK components
+      - name: Aceitar licenças Android
+        run: yes | sdkmanager --licenses || true
+
+      - name: Instalar ferramentas Android
         run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager "platform-tools"
+          sdkmanager "platforms;android-35"
+          sdkmanager "build-tools;35.0.0"
 
-      - name: Verify Android project
-        run: |
-          test -f settings.gradle.kts
-          test -f build.gradle.kts
-          test -f app/build.gradle.kts
-          test -f app/src/main/AndroidManifest.xml
+      - name: Preparar Gradle
+        run: chmod +x gradlew
 
-      - name: Build APK
-        run: gradle assembleDebug --no-daemon
+      - name: Compilar APK
+        run: ./gradlew assembleDebug
 
-      - name: Upload APK
+      - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
-          name: MAENU-Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: MAENU-APK
+          path: "**/build/outputs/apk/debug/*.apk"
           if-no-files-found: error
           
