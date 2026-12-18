@@ -1,0 +1,14 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MÆNÜ</string>
+    <string name="capture">FOTOGRAFAR</string>
+    <string name="switch_camera">Trocar câmara</string>
+    <string name="flash_on">Flash ligado</string>
+    <string name="flash_off">Flash desligado</string>
+    <string name="exposure">Exposição</string>
+    <string name="zoom">Zoom</string>
+    <string name="camera_ready">Câmara pronta</string>
+    <string name="camera_error">Não foi possível iniciar a câmara</string>
+    <string name="photo_saved">Fotografia guardada em Pictures/MÆNÜ</string>
+</resources>
